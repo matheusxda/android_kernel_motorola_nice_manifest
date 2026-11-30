@@ -29,15 +29,25 @@ Manifest repository for building the Linux kernel for the **Motorola Moto G86 5G
 To start building the kernel, run the following command in your terminal:
 
 ```bash
-curl -LSs "https://raw.githubusercontent.com/matheusxda/android_kernel_motorola_nice_manifest/refs/heads/MMI-A171VNH.50-16/build.sh" | bash
+repo init -u https://android.googlesource.com/kernel/manifest.git -b common-android14-6.1-lts --depth=1
 ```
 
-The build script also support using more options:
+Then add the `local_manifest`:
 
 ```bash
-curl -LO "https://raw.githubusercontent.com/matheusxda/android_kernel_motorola_nice_manifest/refs/heads/MMI-A171VNH.50-16/build.sh"
-chmod +x build.sh
-./build.sh --help
+git clone https://github.com/matheusxda/android_kernel_motorola_nice_manifest.git -b MMI-A171VNH.50-16 .repo/local_manifest
+```
+
+Sync:
+
+```bash
+repo sync -c -j4
+```
+
+To build the kernel image:
+
+```bash
+DEFCONFIG_OVERLAYS=ext_config/moto-mgk_64_k61-nice.config MODE=user ./kernel_device_modules-6.1/build.sh
 ```
 
 ## Disclaimer
